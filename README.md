@@ -20,6 +20,28 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Configuration
+
+### Environment Variables
+
+Copy `.env.example` to `.env.local` and set your backend API URL:
+
+```bash
+NEXT_PUBLIC_API_URL=https://restaurant-management-system-server.onrender.com/api
+```
+
+- For local development: `http://localhost:5000/api`
+- For production: `https://restaurant-management-system-server.onrender.com/api`
+
+## Deployment
+
+### Netlify
+
+1. Connect your GitHub repository to Netlify
+2. Set the environment variable `NEXT_PUBLIC_API_URL` to `https://restaurant-management-system-server.onrender.com/api` in Netlify dashboard
+3. The `netlify.toml` file contains the build configuration
+4. Netlify will automatically deploy on every push to the `main` branch
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
