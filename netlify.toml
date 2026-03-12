@@ -1,0 +1,24 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+
+[env.production]
+  NEXT_PUBLIC_API_URL = "https://restaurant-management-system-server.onrender.com/api"
+
+[env.development]
+  NEXT_PUBLIC_API_URL = "http://localhost:5000/api"
